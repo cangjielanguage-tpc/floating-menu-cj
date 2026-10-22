@@ -3,34 +3,24 @@
  */
 package ohos_app_cangjie_entry
 
-internal import ohos.base.LengthProp
-internal import ohos.component.Column
-internal import ohos.component.Row
-internal import ohos.component.Button
-internal import ohos.component.Text
-internal import ohos.component.CustomView
-internal import ohos.component.CJEntry
-internal import ohos.component.loadNativeView
-internal import ohos.state_manage.SubscriberManager
-internal import ohos.state_manage.ObservedProperty
-internal import ohos.state_manage.LocalStorage
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
 import ohos.state_macro_manage.Entry
 import ohos.state_macro_manage.Component
 import ohos.state_macro_manage.State
 import ohos.state_macro_manage.r
 import floatingmenu4cj.*
-import ohos.base.LengthProp
-import ohos.state_manage.*
-import ohos.state_macro_manage.*
 import ohos.animator.*
+import ohos.resource_manager.__GenerateResource__
 
 @Entry
 @Component
 class EntryView {
     @State var message: String = "Hello"
     let arr =[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-    let m1 = MenuInfo(0x4CAF50,"Custom theme", @rawfile("theme.png"))
-    let m2 = MenuInfo(0x9C27B0,"Add Cart", @rawfile("cart.png"))
+    let m1 = MenuInfo(0x4CAF50,"Custom theme", @r(app.media.theme))
+    let m2 = MenuInfo(0x9C27B0,"Add Cart", @r(app.media.cart))
 
     func build() {
 
@@ -73,8 +63,8 @@ class EntryView {
                 direction: "V",
                 titleSize: 16.px.value,
                 titleColor: 0x999999,
-                mainNormalIcon: @rawfile("add.png"),
-                mainCloseIcon: @rawfile("add.png"),
+                mainNormalIcon: @r(app.media.add),
+                mainCloseIcon: @r(app.media.add),
                 degree: 90,
                 )
         }

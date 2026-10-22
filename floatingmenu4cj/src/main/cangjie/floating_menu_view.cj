@@ -7,6 +7,8 @@ import ohos.state_manage.*
 import ohos.state_macro_manage.*
 import ohos.base.LengthProp
 import ohos.animator.*
+import ohos.resource_manager.AppResource
+import kit.UIKit.*
 
 @Component
 public class FloatingMenuView {
@@ -21,8 +23,8 @@ public class FloatingMenuView {
     @State var direction: String = Driection.VERTICAL;
     @State var mainBackground: UInt32 = 0Xdb4437;
     @State var titleColor: UInt32 = 0x999999
-    @State var mainNormalIcon: CJResource = @rawfile("");
-    @State var mainCloseIcon: CJResource = @rawfile("");
+    @State var mainNormalIcon: ?AppResource = Option<AppResource>.None
+    @State var mainCloseIcon: ?AppResource = Option<AppResource>.None
     @State var isShow: Bool = false
 
     var menuShow: Bool = false;
@@ -39,7 +41,7 @@ public class FloatingMenuView {
     var menuMarginBottom: Float64 = 0.px.value;
     var mainMarginRight: Float64 = 0.px.value;
     var mainMarginBottom: Float64 = 0.px.value;
-    var mainIcon: CJResource = @rawfile("");
+    var mainIcon: ?AppResource = Option<AppResource>.None
     var coverOpacity: Float64 = 0.0;
     var mainMenuOpacity: Int64 = 1;
     var mainMenuScale: Int64 = 1;
@@ -234,10 +236,12 @@ public class FloatingMenuView {
                             .height(this.mainSize)
                             .borderRadius(this.mainSize)
                             .backgroundColor(this.mainBackground)
-                        Image(@rawfile("add.png"))
-                            .width(25.px.value)
-                            .height(25.px.value)
-                            .rotate(x: 0.0, y: 0.0, z: 1.0, angle: this.rotateAngle)
+                        if (let Some(icon) <- this.mainIcon) {
+                            Image(icon)
+                                .width(25.px.value)
+                                .height(25.px.value)
+                                .rotate(x: 0.0, y: 0.0, z: 1.0, angle: this.rotateAngle)
+                        }
                     }
                 }
                 .margin(top: this.marginTop, left: this.marginLeft, right: this.mainMarginRight, bottom: this.mainMarginBottom)
@@ -259,10 +263,10 @@ public class FloatingMenuView {
 
 public struct MenuInfo {
     public let background : UInt32
-    public let icon : CJResource
+    public let icon : AppResource
     public let title : String
 
-    public init(background : UInt32, title : String, icon: CJResource){
+    public init(background : UInt32, title : String, icon: AppResource){
         this.background = background
         this.title = title
         this.icon = icon
